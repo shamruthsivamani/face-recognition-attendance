@@ -1,7 +1,10 @@
 FROM python:3.13-slim
 
 # Install system dependencies required by OpenCV (libxcb and X11/graphics libs)
+# and build tools required to compile dlib (a dependency of face-recognition)
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
     libxcb1 \
     libxkbcommon0 \
     libdbus-1-3 \
